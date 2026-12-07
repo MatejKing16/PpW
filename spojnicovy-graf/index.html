@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Spojnicový graf</title>
+    <!-- Načteme externí knihovnu, která umí kreslit grafy. Potřebujeme internet. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <h1>Spojnicový graf z pěti čísel</h1>
+
+    <!-- input je políčko pro číslo. id je jeho jméno pro JavaScript. -->
+    <p><label>1. číslo: <input type="number" id="cislo1" value="3"></label></p>
+    <p><label>2. číslo: <input type="number" id="cislo2" value="7"></label></p>
+    <p><label>3. číslo: <input type="number" id="cislo3" value="5"></label></p>
+    <p><label>4. číslo: <input type="number" id="cislo4" value="9"></label></p>
+    <p><label>5. číslo: <input type="number" id="cislo5" value="4"></label></p>
+
+    <!-- Kliknutí spustí naši funkci vykresli. -->
+    <button onclick="vykresli()">Vykreslit graf</button>
+
+    <!-- canvas je kreslicí plocha. Obal omezuje šířku grafu. -->
+    <div style="max-width: 700px;">
+        <canvas id="platno"></canvas>
+    </div>
+
+    <script>
+        // Vytvoříme graf a uložíme ho do proměnné graf.
+        // getElementById najde HTML prvek podle jeho id.
+        const graf = new Chart(document.getElementById("platno"), {
+            type: "line", // line znamená spojnicový graf.
+            data: {
+                labels: ["1.", "2.", "3.", "4.", "5."], // Popisky vodorovné osy.
+                datasets: [{
+                    label: "Zadaná čísla", // Název řady v legendě.
+                    data: [], // Sem za chvíli vložíme čísla z políček.
+                    borderColor: "blue" // Barva spojnice.
+                }]
+            }
+        });
+
+        // Funkce je skupina příkazů, kterou můžeme opakovaně spustit.
+        function vykresli() {
+            // value je obsah políčka. Number ho převede z textu na číslo.
+            // Hranaté závorky vytvoří pole, tedy seznam pěti hodnot.
+            const cisla = [
+                Number(document.getElementById("cislo1").value),
+                Number(document.getElementById("cislo2").value),
+                Number(document.getElementById("cislo3").value),
+                Number(document.getElementById("cislo4").value),
+                Number(document.getElementById("cislo5").value)
+            ];
+
+            // datasets[0] je první datová řada. Počítáme od nuly.
+            graf.data.datasets[0].data = cisla;
+            graf.update(); // Překreslí graf s novými hodnotami.
+        }
+
+        vykresli(); // Graf zobrazíme hned při otevření stránky.
+    </script>
+</body>
+</html>
