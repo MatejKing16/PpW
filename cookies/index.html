@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>1. Zadání textu</title>
+</head>
+<body>
+    <h1>1. Zadání textu</h1>
+
+    <!-- action určuje další soubor, method="post" způsob odeslání dat. -->
+    <form action="druhy.php" method="post">
+        <label for="text">Napiš text:</label>
+        <!-- name="text" je klíč, pod kterým PHP převezme zadanou hodnotu. -->
+        <input type="text" id="text" name="text" required>
+        <button type="submit">Pokračovat na druhou stránku</button>
+    </form>
+</body>
+</html>
