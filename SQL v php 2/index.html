@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- HTML stránka s českým obsahem. -->
+<html lang="cs">
+<head>
+    <!-- Kódování pro háčky a čárky. -->
+    <meta charset="UTF-8">
+    <!-- Název záložky prohlížeče. -->
+    <title>Nový produkt</title>
+</head>
+<body>
+    <!-- h1 = hlavní nadpis. -->
+    <h1>Přidání produktu</h1>
+
+    <!-- form = formulář, action = kam se odešle.
+         POST odešle data v těle požadavku, ne v adrese stránky. -->
+    <form action="ulozit.php" method="post">
+        <!-- p = odstavec, label = popisek, input = vstupní políčko.
+             text = zadáváme text.
+             name="nazev" = PHP hodnotu najde jako $_POST["nazev"].
+             maxlength = nejvyšší počet znaků, required = povinné pole. -->
+        <p><label>Název: <input type="text" name="nazev" maxlength="100" required></label></p>
+
+        <!-- Druhé textové políčko se jmenuje kategorie. -->
+        <p><label>Kategorie: <input type="text" name="kategorie" maxlength="50" required></label></p>
+
+        <!-- number = číslo, min a max omezují rozsah.
+             step="0.01" umožní zadat i haléře. -->
+        <p><label>Cena v Kč: <input type="number" name="cena" min="0" max="99999999.99" step="0.01" required></label></p>
+
+        <!-- ID přidělí databáze sama, nemá zde políčko. -->
+        <!-- submit = tlačítko odešle celý formulář. -->
+        <button type="submit">Uložit do databáze</button>
+    </form>
+</body>
+</html>
