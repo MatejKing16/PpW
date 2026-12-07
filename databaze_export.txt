@@ -1,0 +1,44 @@
+-- ================================================
+-- EXPORT: produkty
+-- Kompatibilní s: SQLite, MySQL, MariaDB
+-- ================================================
+--
+-- +----+------------------------+-------------+---------+
+-- | id | nazev                  | kategorie   | cena    |
+-- +----+------------------------+-------------+---------+
+-- |  1 | Bezdrátová myš         | Elektronika |  599.00 |
+-- |  2 | Mechanická klávesnice  | Elektronika | 1490.00 |
+-- |  3 | Kancelářská židle      | Nábytek     | 3200.00 |
+-- |  4 | Stolní lampa           | Nábytek     |  850.00 |
+-- |  5 | Zápisník A5            | Kancelář    |  129.00 |
+-- |  6 | Sada per (12 ks)       | Kancelář    |  249.00 |
+-- +----+------------------------+-------------+---------+
+-- ================================================
+
+CREATE TABLE IF NOT EXISTS produkty (
+    id        INTEGER PRIMARY KEY,
+    nazev     TEXT    NOT NULL,
+    kategorie TEXT    NOT NULL,
+    cena      REAL    NOT NULL
+);
+
+INSERT INTO produkty (id, nazev, kategorie, cena) VALUES
+    (1, 'Bezdrátová myš',        'Elektronika', 599.00),
+    (2, 'Mechanická klávesnice', 'Elektronika', 1490.00),
+    (3, 'Kancelářská židle',     'Nábytek',     3200.00),
+    (4, 'Stolní lampa',          'Nábytek',     850.00),
+    (5, 'Zápisník A5',           'Kancelář',    129.00),
+    (6, 'Sada per (12 ks)',      'Kancelář',    249.00);
+
+-- ================================================
+-- UKÁZKOVÉ DOTAZY (nespouštět při importu)
+-- ================================================
+
+-- Výběr podle kategorie
+-- SELECT * FROM produkty WHERE kategorie = 'Elektronika';
+
+-- Přidání nového záznamu
+-- INSERT INTO produkty (id, nazev, kategorie, cena) VALUES (7, 'USB-C rozbočovač', 'Elektronika', 720.00);
+
+-- Oprava ceny podle ID
+-- UPDATE produkty SET cena = 2990.00 WHERE id = 3;
